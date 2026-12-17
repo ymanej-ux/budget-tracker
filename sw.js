@@ -30,12 +30,17 @@ self.addEventListener("install", (event) => {
   self.skipWaiting(); // do not wait for old tabs to close
 });
 
-// 2. Activate: delete boxes from older versions
+// 2. Activate: delete boxes from older versions of THIS app only.
+// Other apps on the same website (like github.io) keep their own boxes, so never touch those.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+      .then((names) =>
+        Promise.all(
+          names.filter((n) => n.startsWith("family-budget-") && n !== CACHE_NAME).map((n) => caches.delete(n)),
+        ),
+      )
       .then(() => self.clients.claim()) // start helping the open pages right away
   );
 });
