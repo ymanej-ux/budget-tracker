@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Budget</title>
+    <meta name="description" content="A simple peso budget tracker for the family. Your data stays on this device." />
+    <!-- Same-site files only: no inline script, no outside fonts or libraries. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="stylesheet" href="style.css?v=1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#amount">Skip to the form</a>
+
+    <main class="app">
+      <h1>Family Budget</h1>
+
+      <!-- 1. Money left (all time) -->
+      <section class="balance" aria-labelledby="balance-title">
+        <h2 id="balance-title">Money left</h2>
+        <p id="balance" class="balance-amount">₱0.00</p>
+        <p id="balance-note" class="muted"></p>
+      </section>
+
+      <!-- 2. Add an entry -->
+      <section aria-labelledby="add-title">
+        <h2 id="add-title">Add money in or out</h2>
+        <form id="entry-form" novalidate>
+          <fieldset class="type-switch">
+            <legend>What is it?</legend>
+            <label><input type="radio" name="type" value="expense" checked /><span>Spent (expense)</span></label>
+            <label><input type="radio" name="type" value="income" /><span>Received (income)</span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="amount">Amount in pesos (₱)</label>
+            <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="For example: 250" aria-describedby="amount-error" />
+            <p id="amount-error" class="error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category"></select>
+          </div>
+
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" aria-describedby="date-error" />
+            <p id="date-error" class="error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="note">Note <span class="muted">(optional)</span></label>
+            <input id="note" type="text" maxlength="80" autocomplete="off" placeholder="For example: palengke" />
+          </div>
+
+          <button type="submit" class="button button-primary">Save</button>
+          <p id="saved" class="saved" role="status"></p>
+        </form>
+      </section>
+
+      <!-- 3. Month totals -->
+      <section aria-labelledby="month-title">
+        <h2 id="month-title" tabindex="-1">This month</h2>
+        <div class="month-nav">
+          <button type="button" id="prev-month" class="button" aria-label="Previous month">‹ Back</button>
+          <p id="month-name" class="month-name" aria-live="polite"></p>
+          <button type="button" id="next-month" class="button" aria-label="Next month">Next ›</button>
+        </div>
+        <dl class="totals">
+          <div><dt>Received</dt><dd id="month-income">₱0.00</dd></div>
+          <div><dt>Spent</dt><dd id="month-expense">₱0.00</dd></div>
+          <div><dt>Left this month</dt><dd id="month-net">₱0.00</dd></div>
+        </dl>
+      </section>
+
+      <!-- 4. Chart: where the money went -->
+      <section aria-labelledby="chart-title">
+        <h2 id="chart-title">Where the money went</h2>
+        <ul id="chart" class="chart"></ul>
+        <p id="chart-empty" class="muted" hidden>Nothing spent this month yet.</p>
+      </section>
+
+      <!-- 5. The list -->
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">All entries this month</h2>
+        <ul id="entries" class="entries"></ul>
+        <p id="entries-empty" class="muted" hidden>No entries this month yet.</p>
+      </section>
+
+      <!-- 6. Export -->
+      <section aria-labelledby="export-title">
+        <h2 id="export-title">Save a copy</h2>
+        <p class="muted">Downloads a file you can open in Excel or Google Sheets. It is also your backup.</p>
+        <button type="button" id="export" class="button button-primary">Download CSV file</button>
+        <p id="export-note" class="saved" role="status"></p>
+      </section>
+
+      <p id="storage-note" class="error" role="alert"></p>
+      <p class="muted hint">Your entries are saved in this browser, on this device only.</p>
+    </main>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
