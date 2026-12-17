@@ -8,8 +8,13 @@
     <!-- Same-site files only: no inline script, no outside fonts or libraries. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
     />
+    <!-- PWA: the manifest tells the phone the app's name, icon and colors. sw.js makes it work offline. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css?v=1" />
   </head>
   <body>
@@ -100,9 +105,9 @@
       </section>
 
       <p id="storage-note" class="error" role="alert"></p>
-      <p class="muted hint">Your entries are saved in this browser, on this device only.</p>
+      <p class="muted hint">Your entries are saved on this device only. After the first visit, this app also works without internet.</p>
     </main>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>

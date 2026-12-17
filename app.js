@@ -357,3 +357,14 @@ $("export").addEventListener("click", exportCsv);
 dateInput.value = todayString();
 fillCategories();
 render();
+
+/* ===== 10. Work without internet (PWA) =====
+   Ask the browser to start the service worker in sw.js. It saves the app's files so the app
+   opens offline. This only works on https:// sites and on localhost. */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {
+      // Not a problem: the app still works online, it just will not work offline
+    });
+  });
+}
