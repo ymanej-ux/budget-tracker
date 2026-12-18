@@ -26,7 +26,17 @@ const INCOME_CATEGORIES = {
 
 const MAX_CENTS = 99999999999; // about ₱1 billion: more than any family needs, and still exact
 
+// The online database (Supabase). The publishable key is PUBLIC by design: it only lets the app
+// knock on the door. The lock is "Row Level Security" in the database: nobody can read or change a
+// row unless they signed in as its owner. NEVER put a "secret" or "service_role" key in this file.
+const SUPABASE_URL = "https://dsshnscvudmkeixvbidl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF";
+const SESSION_KEY = "family-budget.session.v1";
+const DELETES_KEY = "family-budget.pending-deletes.v1";
+
 let entries = loadEntries();
+let session = loadSession(); // who is signed in (null = nobody)
+let pendingDeletes = loadPendingDeletes(); // entries deleted while offline, to delete online later
 let viewMonth = monthOf(todayString()); // "2026-12": the month shown on screen
 
 /* ===== 2. Things on the page ===== */
@@ -72,24 +82,29 @@ function dayLabel(dateString) {
   return new Date(y, m - 1, d).toLocaleDateString("en-PH", { weekday: "short", month: "short", day: "numeric" });
 }
 
-/* ===== 4. Saving and loading (localStorage keeps TEXT only, so we use JSON) ===== */
+/* ===== 4. Saving and loading (localStorage keeps TEXT only, so we use JSON) =====
+   localStorage is now a COPY on this device (so the app works offline). The online database
+   is the main copy. An entry with synced: true is already online. */
+function isValidEntry(e) {
+  return !!(
+    e &&
+    typeof e.id === "string" &&
+    (e.type === "income" || e.type === "expense") &&
+    typeof e.category === "string" &&
+    Number.isInteger(e.cents) &&
+    e.cents > 0 &&
+    e.cents <= MAX_CENTS &&
+    typeof e.date === "string" &&
+    isRealDate(e.date) &&
+    typeof e.note === "string"
+  );
+}
+
 function loadEntries() {
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     if (!Array.isArray(data)) return [];
-    return data.filter(
-      (e) =>
-        e &&
-        typeof e.id === "string" &&
-        (e.type === "income" || e.type === "expense") &&
-        typeof e.category === "string" &&
-        Number.isInteger(e.cents) &&
-        e.cents > 0 &&
-        e.cents <= MAX_CENTS &&
-        typeof e.date === "string" &&
-        isRealDate(e.date) &&
-        typeof e.note === "string"
-    );
+    return data.filter(isValidEntry);
   } catch {
     return [];
   }
@@ -102,6 +117,233 @@ function saveEntries() {
   } catch {
     storageNote.textContent = "Could not save. Your entries will be lost when you close this page.";
   }
+}
+
+/* ===== 4b. Sign in, and talk to the online database =====
+   We use plain fetch() (no outside library), so our strict security rules stay strict. */
+function loadSession() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (
+      s &&
+      typeof s.access_token === "string" &&
+      typeof s.refresh_token === "string" &&
+      typeof s.user_id === "string" &&
+      typeof s.email === "string" &&
+      Number.isFinite(s.expires_at)
+    ) {
+      return s;
+    }
+  } catch {
+    // broken data: act as if nobody is signed in
+  }
+  return null;
+}
+
+function saveSession(s) {
+  session = s;
+  try {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // cannot store: the user will just have to sign in again next time
+  }
+}
+
+function loadPendingDeletes() {
+  try {
+    const data = JSON.parse(localStorage.getItem(DELETES_KEY) || "[]");
+    return Array.isArray(data) ? data.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePendingDeletes() {
+  try {
+    localStorage.setItem(DELETES_KEY, JSON.stringify(pendingDeletes));
+  } catch {
+    // ignore: worst case, a deleted entry comes back after the next sync
+  }
+}
+
+function sessionFromResponse(data) {
+  return {
+    access_token: data.access_token, // the "pass" that proves who you are (lasts about an hour)
+    refresh_token: data.refresh_token, // used to get a new pass without typing the password again
+    expires_at: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600),
+    user_id: data.user.id,
+    email: data.user.email,
+  };
+}
+
+async function signIn(email, password) {
+  const res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!res.ok) {
+    const error = new Error("sign in failed");
+    error.status = res.status;
+    throw error;
+  }
+  saveSession(sessionFromResponse(await res.json()));
+}
+
+let refreshing = null; // one refresh at a time, even if two requests need it
+function freshSession() {
+  if (!refreshing) {
+    refreshing = (async () => {
+      const res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: session.refresh_token }),
+      });
+      if (!res.ok) {
+        const error = new Error("refresh failed");
+        error.status = res.status;
+        error.authExpired = res.status >= 400 && res.status < 500; // the sign-in is no longer valid
+        throw error;
+      }
+      saveSession(sessionFromResponse(await res.json()));
+    })().finally(() => {
+      refreshing = null;
+    });
+  }
+  return refreshing;
+}
+
+// One helper for every request to the database
+async function api(path, options = {}, retried = false) {
+  if (!session) throw new Error("not signed in");
+  if (session.expires_at - 60 < Date.now() / 1000) await freshSession();
+
+  const res = await fetch(SUPABASE_URL + path, {
+    method: options.method || "GET",
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: "Bearer " + session.access_token,
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+  });
+
+  if (res.status === 401 && !retried) {
+    await freshSession(); // our pass expired: get a new one and try once more
+    return api(path, options, true);
+  }
+  if (!res.ok) {
+    const error = new Error("request failed");
+    error.status = res.status;
+    throw error;
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function fetchServerEntries() {
+  const all = [];
+  for (let offset = 0; ; offset += 1000) {
+    const rows = await api("/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=" + offset);
+    all.push(...rows);
+    if (rows.length < 1000) break;
+  }
+  return all;
+}
+
+function toServerRow(e) {
+  return { id: e.id, user_id: session.user_id, type: e.type, category: e.category, cents: e.cents, date: e.date, note: e.note };
+}
+
+function setSyncStatus(text) {
+  $("sync-status").textContent = text;
+}
+
+/* Sync = make this device and the online database the same:
+   1) send deletes done offline, 2) send entries not online yet, 3) download everything. */
+let syncing = false;
+let syncAgain = false;
+
+async function syncNow() {
+  if (!session) return;
+  if (syncing) {
+    syncAgain = true; // something changed while we were busy: run once more after
+    return;
+  }
+  syncing = true;
+  setSyncStatus("Saving online…");
+  try {
+    for (const id of [...pendingDeletes]) {
+      await api("/rest/v1/entries?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { Prefer: "return=minimal" } });
+      pendingDeletes = pendingDeletes.filter((x) => x !== id);
+      savePendingDeletes();
+    }
+
+    const waiting = entries.filter((e) => e.synced !== true);
+    if (waiting.length > 0) {
+      await api("/rest/v1/entries?on_conflict=user_id,id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: waiting.map(toServerRow),
+      });
+      const sentIds = new Set(waiting.map((e) => e.id));
+      entries = entries.map((e) => (sentIds.has(e.id) ? { ...e, synced: true } : e));
+      saveEntries();
+    }
+
+    const rows = await fetchServerEntries();
+    const fromServer = rows
+      .map((r) => ({ ...r, synced: true }))
+      .filter(isValidEntry)
+      .filter((e) => !pendingDeletes.includes(e.id)); // deleted a moment ago: do not bring it back
+    const notOnlineYet = entries.filter((e) => e.synced !== true); // added while we were syncing
+    entries = [...fromServer, ...notOnlineYet];
+    saveEntries();
+    render();
+    setSyncStatus("Saved online ✓");
+  } catch (error) {
+    if (error.authExpired) {
+      signOutLocal("Please sign in again.");
+    } else if (error instanceof TypeError) {
+      setSyncStatus("No internet. Your entries are kept on this device and will go online later.");
+    } else {
+      setSyncStatus("Could not save online (error " + (error.status || "?") + "). Your entries are safe on this device.");
+    }
+  } finally {
+    syncing = false;
+    if (syncAgain && session) {
+      syncAgain = false;
+      syncNow();
+    }
+  }
+}
+
+/* ===== 4c. Show the sign-in screen or the app ===== */
+function showApp() {
+  $("login-section").hidden = true;
+  $("app-content").hidden = false;
+  $("signed-in-as").textContent = session.email;
+  $("skip-link").href = "#amount";
+}
+
+function showLogin(message) {
+  $("app-content").hidden = true;
+  $("login-section").hidden = false;
+  $("login-error").textContent = message || "";
+  $("skip-link").href = "#login-email";
+}
+
+function signOutLocal(message) {
+  saveSession(null);
+  entries = []; // the next person to sign in must not see these
+  saveEntries();
+  pendingDeletes = [];
+  savePendingDeletes();
+  setSyncStatus("");
+  render();
+  showLogin(message);
 }
 
 /* ===== 5. Reading the form ===== */
@@ -219,7 +461,7 @@ function renderEntries(monthEntries) {
     title.textContent = (e.type === "income" ? "Received: " : "Spent: ") + categoryLabel(e);
     const sub = document.createElement("div");
     sub.className = "entry-sub";
-    sub.textContent = dayLabel(e.date) + (e.note ? " · " + e.note : "");
+    sub.textContent = dayLabel(e.date) + (e.note ? " · " + e.note : "") + (e.synced === true ? "" : " · not online yet");
     main.append(title, sub);
 
     const amount = document.createElement("div");
@@ -311,10 +553,12 @@ form.addEventListener("submit", (event) => {
     cents: cents,
     date: date,
     note: noteInput.value.trim(),
+    synced: false, // not online yet: syncNow() sends it and flips this to true
   });
   saveEntries();
   viewMonth = monthOf(date); // show the month we just added to, so you can see it
   render();
+  syncNow();
 
   savedNote.textContent = "Saved: " + formatPeso(cents) + ".";
   amountInput.value = "";
@@ -347,16 +591,70 @@ $("entries").addEventListener("click", (event) => {
   if (!window.confirm("Delete this entry? This cannot be undone.")) return;
   entries = entries.filter((e) => e.id !== button.dataset.id);
   saveEntries();
+  pendingDeletes.push(button.dataset.id); // remember to delete it online too
+  savePendingDeletes();
   render();
+  syncNow();
   $("list-title").setAttribute("tabindex", "-1");
   $("list-title").focus(); // the deleted button is gone, so move focus somewhere safe
 });
 
 $("export").addEventListener("click", exportCsv);
 
+$("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = $("login-email").value.trim();
+  const password = $("login-password").value;
+  $("login-error").textContent = "";
+  if (!email || !password) {
+    $("login-error").textContent = "Please type your email and your password.";
+    return;
+  }
+  const button = $("login-button");
+  button.disabled = true;
+  button.textContent = "Signing in…";
+  try {
+    await signIn(email, password);
+    $("login-password").value = ""; // do not leave the password sitting in the box
+    showApp();
+    render();
+    amountInput.focus();
+    syncNow(); // this also sends any entries saved on this device before you signed in
+  } catch (error) {
+    $("login-error").textContent =
+      error instanceof TypeError
+        ? "No internet. Please try again."
+        : error.status === 400
+          ? "Wrong email or password."
+          : "Could not sign in. Please try again in a moment.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+});
+
+$("sign-out").addEventListener("click", async () => {
+  if (navigator.onLine) await syncNow(); // try to send everything first
+  const waiting = entries.some((e) => e.synced !== true) || pendingDeletes.length > 0;
+  if (waiting && !window.confirm("Some entries are not online yet. If you sign out now, they will be lost. Sign out anyway?")) return;
+  signOutLocal("");
+});
+
 dateInput.value = todayString();
 fillCategories();
 render();
+if (session) {
+  showApp();
+  syncNow(); // get the newest entries from the online database
+} else {
+  showLogin();
+}
+
+// Come back to the app, or get internet again: sync, so phone and computer stay the same
+window.addEventListener("online", syncNow);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") syncNow();
+});
 
 /* ===== 10. Work without internet (PWA) =====
    Ask the browser to start the service worker in sw.js. It saves the app's files so the app

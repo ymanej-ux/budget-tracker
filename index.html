@@ -4,24 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Family Budget</title>
-    <meta name="description" content="A simple peso budget tracker for the family. Your data stays on this device." />
-    <!-- Same-site files only: no inline script, no outside fonts or libraries. -->
+    <meta name="description" content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." />
+    <!-- Same-site files only, plus ONE outside address on purpose: our own Supabase database (connect-src).
+         No inline script, no outside fonts or libraries. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'"
     />
     <!-- PWA: the manifest tells the phone the app's name, icon and colors. sw.js makes it work offline. -->
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0f766e" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="style.css?v=1" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
-    <a class="skip-link" href="#amount">Skip to the form</a>
+    <a id="skip-link" class="skip-link" href="#login-email">Skip to the form</a>
 
     <main class="app">
       <h1>Family Budget</h1>
+
+      <!-- Sign in: shown when nobody is signed in -->
+      <section id="login-section" aria-labelledby="login-title">
+        <h2 id="login-title">Sign in</h2>
+        <p class="muted">Sign in to see your entries on this device. Use the same email and password on your phone and your computer.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" autocomplete="username" inputmode="email" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" />
+          </div>
+          <p id="login-error" class="error" role="alert"></p>
+          <button type="submit" id="login-button" class="button button-primary">Sign in</button>
+        </form>
+      </section>
+
+      <!-- Everything else: shown only after signing in -->
+      <div id="app-content" hidden>
+      <p class="account-bar muted">
+        Signed in as <strong id="signed-in-as"></strong>
+        <button type="button" id="sign-out" class="button">Sign out</button>
+      </p>
+      <p id="sync-status" class="muted" role="status"></p>
 
       <!-- 1. Money left (all time) -->
       <section class="balance" aria-labelledby="balance-title">
@@ -105,9 +132,10 @@
       </section>
 
       <p id="storage-note" class="error" role="alert"></p>
-      <p class="muted hint">Your entries are saved on this device only. After the first visit, this app also works without internet.</p>
+      <p class="muted hint">Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet.</p>
+      </div>
     </main>
 
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>
