@@ -186,6 +186,12 @@ async function signIn(email, password) {
   if (!res.ok) {
     const error = new Error("sign in failed");
     error.status = res.status;
+    try {
+      const body = await res.json();
+      error.code = body.error_code || body.code || ""; // like "invalid_credentials" or "email_not_confirmed"
+    } catch {
+      error.code = "";
+    }
     throw error;
   }
   saveSession(sessionFromResponse(await res.json()));
@@ -624,9 +630,11 @@ $("login-form").addEventListener("submit", async (event) => {
     $("login-error").textContent =
       error instanceof TypeError
         ? "No internet. Please try again."
-        : error.status === 400
-          ? "Wrong email or password."
-          : "Could not sign in. Please try again in a moment.";
+        : error.code === "email_not_confirmed"
+          ? "This email is not confirmed yet. In Supabase, open Authentication > Users and confirm it."
+          : error.code === "invalid_credentials"
+            ? "Wrong email or password."
+            : "Could not sign in (error " + error.status + (error.code ? ": " + error.code : "") + ").";
   } finally {
     button.disabled = false;
     button.textContent = "Sign in";
