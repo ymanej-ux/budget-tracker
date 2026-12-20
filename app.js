@@ -197,6 +197,34 @@ async function signIn(email, password) {
   saveSession(sessionFromResponse(await res.json()));
 }
 
+// Sign up: make a NEW account. Supabase stores only a scrambled (hashed) copy of the password.
+// If the project asks for email confirmation, there is no session yet: the person must click
+// the link in their email first. Returns true when signed in right away.
+async function signUp(email, password) {
+  const res = await fetch(SUPABASE_URL + "/auth/v1/signup", {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!res.ok) {
+    const error = new Error("sign up failed");
+    error.status = res.status;
+    try {
+      const body = await res.json();
+      error.code = body.error_code || body.code || ""; // like "weak_password" or "user_already_exists"
+    } catch {
+      error.code = "";
+    }
+    throw error;
+  }
+  const data = await res.json();
+  if (data.access_token) {
+    saveSession(sessionFromResponse(data));
+    return true;
+  }
+  return false; // waiting for the email confirmation
+}
+
 let refreshing = null; // one refresh at a time, even if two requests need it
 function freshSession() {
   if (!refreshing) {
@@ -616,12 +644,22 @@ $("login-form").addEventListener("submit", async (event) => {
     $("login-error").textContent = "Please type your email and your password.";
     return;
   }
+  $("login-info").textContent = "";
+  if (creating && password.length < 8) {
+    $("login-error").textContent = "Please use a password with at least 8 characters.";
+    return;
+  }
   const button = $("login-button");
   button.disabled = true;
-  button.textContent = "Signing in…";
+  button.textContent = creating ? "Creating…" : "Signing in…";
   try {
-    await signIn(email, password);
+    const signedIn = creating ? await signUp(email, password) : (await signIn(email, password), true);
     $("login-password").value = ""; // do not leave the password sitting in the box
+    if (!signedIn) {
+      setMode(false);
+      $("login-info").textContent = "Account created. We sent a link to your email: open it, then sign in here.";
+      return;
+    }
     showApp();
     render();
     amountInput.focus();
@@ -631,15 +669,36 @@ $("login-form").addEventListener("submit", async (event) => {
       error instanceof TypeError
         ? "No internet. Please try again."
         : error.code === "email_not_confirmed"
-          ? "This email is not confirmed yet. In Supabase, open Authentication > Users and confirm it."
+          ? "This email is not confirmed yet. Open the link we sent to your email, then sign in."
           : error.code === "invalid_credentials"
             ? "Wrong email or password."
-            : "Could not sign in (error " + error.status + (error.code ? ": " + error.code : "") + ").";
+            : error.code === "user_already_exists"
+              ? "This email already has an account. Please sign in instead."
+              : error.code === "weak_password"
+                ? "That password is too weak. Use at least 8 characters, not a common word."
+                : error.status === 429
+                  ? "Too many tries. Please wait a few minutes."
+                  : "Could not " + (creating ? "create the account" : "sign in") + " (error " + error.status + (error.code ? ": " + error.code : "") + ").";
   } finally {
     button.disabled = false;
-    button.textContent = "Sign in";
+    button.textContent = creating ? "Create account" : "Sign in";
   }
 });
+
+// Switch the same form between "Sign in" and "Create account"
+let creating = false;
+function setMode(createMode) {
+  creating = createMode;
+  $("login-title").textContent = creating ? "Create account" : "Sign in";
+  $("login-help").textContent = creating
+    ? "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
+    : "Sign in to see your entries on this device. Use the same email and password on your phone and your computer.";
+  $("login-button").textContent = creating ? "Create account" : "Sign in";
+  $("mode-toggle").textContent = creating ? "I already have an account" : "New here? Create an account";
+  $("login-password").autocomplete = creating ? "new-password" : "current-password";
+  $("login-error").textContent = "";
+}
+$("mode-toggle").addEventListener("click", () => setMode(!creating));
 
 $("sign-out").addEventListener("click", async () => {
   if (navigator.onLine) await syncNow(); // try to send everything first

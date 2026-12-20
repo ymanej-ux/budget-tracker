@@ -27,7 +27,7 @@
       <!-- Sign in: shown when nobody is signed in -->
       <section id="login-section" aria-labelledby="login-title">
         <h2 id="login-title">Sign in</h2>
-        <p class="muted">Sign in to see your entries on this device. Use the same email and password on your phone and your computer.</p>
+        <p id="login-help" class="muted">Sign in to see your entries on this device. Use the same email and password on your phone and your computer.</p>
         <form id="login-form" novalidate>
           <div class="field">
             <label for="login-email">Email</label>
@@ -38,7 +38,9 @@
             <input id="login-password" type="password" autocomplete="current-password" />
           </div>
           <p id="login-error" class="error" role="alert"></p>
+          <p id="login-info" class="muted" role="status"></p>
           <button type="submit" id="login-button" class="button button-primary">Sign in</button>
+          <button type="button" id="mode-toggle" class="button">New here? Create an account</button>
         </form>
       </section>
 
@@ -136,6 +138,6 @@
       </div>
     </main>
 
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

@@ -1,0 +1,10 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tool files
+.claude/
+node_modules/
