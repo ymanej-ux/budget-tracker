@@ -7,7 +7,7 @@
 
    To publish a new version of the app: change a file, then raise the number in CACHE_NAME
    (v1 -> v2). The new service worker then saves fresh copies and deletes the old box. */
-const CACHE_NAME = "family-budget-v4";
+const CACHE_NAME = "family-budget-v5";
 
 // Relative paths (no leading "/"), so this also works when the app lives in a sub-folder
 // like https://name.github.io/budget-tracker/

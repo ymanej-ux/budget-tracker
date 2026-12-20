@@ -263,6 +263,19 @@ select {
   font-size: 1.25rem;
 }
 
+/* The second button ("Create an account") sits below with space, as a calm secondary choice */
+#login-form #mode-toggle {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-3);
+  font-size: 1.05rem;
+}
+
+#login-info {
+  min-height: 1.6em;
+  margin: var(--space-1) 0 var(--space-2);
+}
+
 .account-bar {
   display: flex;
   flex-wrap: wrap;
