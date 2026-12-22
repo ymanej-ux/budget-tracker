@@ -1,4 +1,8 @@
-"use strict";
+// The money, totals and CSV functions live in logic.js, so they can be tested (see test/).
+import {
+  EXPENSE_CATEGORIES, INCOME_CATEGORIES, monthOf, isRealDate, isValidEntry, parsePesos,
+  addEntry, categoryLabel, sum, balanceOf, entriesOfMonth, buildCsv,
+} from "./logic.js";
 
 /* ===== 1. The data =====
    One array of entries is the "truth". Each entry looks like:
@@ -6,25 +10,6 @@
    Money is kept in CENTAVOS (whole numbers): 250.00 pesos = 25000. Computers add whole numbers
    exactly, but 0.1 + 0.2 in decimals gives 0.30000000000000004. */
 const STORAGE_KEY = "family-budget.entries.v1";
-
-const EXPENSE_CATEGORIES = {
-  food: "Food",
-  load: "Load",
-  transport: "Transport",
-  electricity: "Electricity",
-  school: "School",
-  rent: "Rent",
-  padala: "Padala",
-  other: "Other",
-};
-const INCOME_CATEGORIES = {
-  salary: "Salary",
-  padala: "Padala received",
-  business: "Business",
-  other: "Other",
-};
-
-const MAX_CENTS = 99999999999; // about ₱1 billion: more than any family needs, and still exact
 
 // The online database (Supabase). The publishable key is PUBLIC by design: it only lets the app
 // knock on the door. The lock is "Row Level Security" in the database: nobody can read or change a
@@ -59,15 +44,6 @@ function todayString() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-function monthOf(dateString) {
-  return dateString.slice(0, 7);
-}
-function isRealDate(s) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const [y, m, d] = s.split("-").map(Number);
-  const check = new Date(y, m - 1, d);
-  return y >= 2000 && check.getFullYear() === y && check.getMonth() === m - 1 && check.getDate() === d;
-}
 function shiftMonth(month, by) {
   const [y, m] = month.split("-").map(Number);
   const d = new Date(y, m - 1 + by, 1);
@@ -85,21 +61,6 @@ function dayLabel(dateString) {
 /* ===== 4. Saving and loading (localStorage keeps TEXT only, so we use JSON) =====
    localStorage is now a COPY on this device (so the app works offline). The online database
    is the main copy. An entry with synced: true is already online. */
-function isValidEntry(e) {
-  return !!(
-    e &&
-    typeof e.id === "string" &&
-    (e.type === "income" || e.type === "expense") &&
-    typeof e.category === "string" &&
-    Number.isInteger(e.cents) &&
-    e.cents > 0 &&
-    e.cents <= MAX_CENTS &&
-    typeof e.date === "string" &&
-    isRealDate(e.date) &&
-    typeof e.note === "string"
-  );
-}
-
 function loadEntries() {
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -381,15 +342,6 @@ function signOutLocal(message) {
 }
 
 /* ===== 5. Reading the form ===== */
-// "1,250.50", "₱ 250", "250" are fine. "abc", "-5", "1.234" are not.
-function parsePesos(text) {
-  const clean = text.replace(/[₱,\s]/g, "");
-  if (!/^\d+(\.\d{1,2})?$/.test(clean)) return null;
-  const cents = Math.round(Number(clean) * 100);
-  if (cents <= 0 || cents > MAX_CENTS) return null;
-  return cents;
-}
-
 function currentType() {
   return form.elements.type.value; // "expense" or "income"
 }
@@ -405,32 +357,16 @@ function fillCategories() {
   }
 }
 
-function categoryLabel(entry) {
-  const list = entry.type === "income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
-  return list[entry.category] || "Other";
-}
-
-/* ===== 6. Calculations ===== */
-function sum(list, type) {
-  return list.filter((e) => e.type === type).reduce((total, e) => total + e.cents, 0);
-}
-
-function entriesOfMonth(month) {
-  return entries
-    .filter((e) => monthOf(e.date) === month)
-    .sort((a, b) => (a.date === b.date ? (a.id < b.id ? 1 : -1) : a.date < b.date ? 1 : -1)); // newest first
-}
-
 /* ===== 7. Drawing the screen (always drawn FROM the entries array) ===== */
 function render() {
   // Balance: everything ever entered
-  const balance = sum(entries, "income") - sum(entries, "expense");
+  const balance = balanceOf(entries);
   $("balance").textContent = formatPeso(balance);
   $("balance-note").textContent =
     entries.length === 0 ? "Add your first entry below." : balance < 0 ? "You spent more than you received." : "";
 
   // Month
-  const monthEntries = entriesOfMonth(viewMonth);
+  const monthEntries = entriesOfMonth(entries, viewMonth);
   const income = sum(monthEntries, "income");
   const expense = sum(monthEntries, "expense");
   $("month-name").textContent = monthLabel(viewMonth);
@@ -515,35 +451,12 @@ function renderEntries(monthEntries) {
 }
 
 /* ===== 8. Export to CSV (opens in Excel and Google Sheets) ===== */
-function csvCell(value) {
-  let text = String(value);
-  // A cell that starts with = + - @ can run as a formula in Excel. A leading ' makes it plain text.
-  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
-  return '"' + text.replace(/"/g, '""') + '"'; // quotes around every cell; inner quotes doubled
-}
-
-function buildCsv() {
-  const rows = [["Date", "Type", "Category", "Amount (PHP)", "Note"]];
-  const sorted = [...entries].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  for (const e of sorted) {
-    rows.push([
-      e.date,
-      e.type === "income" ? "Income" : "Expense",
-      categoryLabel(e),
-      (e.cents / 100).toFixed(2), // plain number, so Excel can add it up
-      e.note,
-    ]);
-  }
-  // "﻿" at the start tells Excel the file is UTF-8, so letters like ñ show correctly
-  return "﻿" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
-}
-
 function exportCsv() {
   if (entries.length === 0) {
     $("export-note").textContent = "There is nothing to download yet.";
     return;
   }
-  const blob = new Blob([buildCsv()], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob([buildCsv(entries)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -580,14 +493,12 @@ form.addEventListener("submit", (event) => {
   }
   dateInput.removeAttribute("aria-invalid");
 
-  entries.push({
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+  entries = addEntry(entries, {
     type: currentType(),
     category: categorySelect.value,
     cents: cents,
     date: date,
-    note: noteInput.value.trim(),
-    synced: false, // not online yet: syncNow() sends it and flips this to true
+    note: noteInput.value,
   });
   saveEntries();
   viewMonth = monthOf(date); // show the month we just added to, so you can see it
