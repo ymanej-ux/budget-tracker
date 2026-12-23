@@ -40,14 +40,20 @@ const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP"
 const formatPeso = (cents) => peso.format(cents / 100);
 
 /* ===== 3. Dates (local time, not UTC: at 7 AM in the Philippines, UTC is still "yesterday") ===== */
+function twoDigits(n) {
+  return String(n).padStart(2, "0");
+}
+function monthString(date) {
+  return date.getFullYear() + "-" + twoDigits(date.getMonth() + 1);
+}
+
 function todayString() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const today = new Date();
+  return monthString(today) + "-" + twoDigits(today.getDate());
 }
 function shiftMonth(month, by) {
   const [y, m] = month.split("-").map(Number);
-  const d = new Date(y, m - 1 + by, 1);
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  return monthString(new Date(y, m - 1 + by, 1));
 }
 function monthLabel(month) {
   const [y, m] = month.split("-").map(Number);
@@ -61,14 +67,22 @@ function dayLabel(dateString) {
 /* ===== 4. Saving and loading (localStorage keeps TEXT only, so we use JSON) =====
    localStorage is now a COPY on this device (so the app works offline). The online database
    is the main copy. An entry with synced: true is already online. */
-function loadEntries() {
+// Read saved JSON. Missing or broken data gives back the fallback.
+function readJson(key, fallback) {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    if (!Array.isArray(data)) return [];
-    return data.filter(isValidEntry);
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
-    return [];
+    return fallback;
   }
+}
+
+function readList(key, isGood) {
+  const data = readJson(key, []);
+  return Array.isArray(data) ? data.filter(isGood) : [];
+}
+
+function loadEntries() {
+  return readList(STORAGE_KEY, isValidEntry);
 }
 
 function saveEntries() {
@@ -82,23 +96,14 @@ function saveEntries() {
 
 /* ===== 4b. Sign in, and talk to the online database =====
    We use plain fetch() (no outside library), so our strict security rules stay strict. */
+function isGoodSession(s) {
+  const textFields = ["access_token", "refresh_token", "user_id", "email"];
+  return Boolean(s) && textFields.every((field) => typeof s[field] === "string") && Number.isFinite(s.expires_at);
+}
+
 function loadSession() {
-  try {
-    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-    if (
-      s &&
-      typeof s.access_token === "string" &&
-      typeof s.refresh_token === "string" &&
-      typeof s.user_id === "string" &&
-      typeof s.email === "string" &&
-      Number.isFinite(s.expires_at)
-    ) {
-      return s;
-    }
-  } catch {
-    // broken data: act as if nobody is signed in
-  }
-  return null;
+  const saved = readJson(SESSION_KEY, null);
+  return isGoodSession(saved) ? saved : null;
 }
 
 function saveSession(s) {
@@ -112,12 +117,7 @@ function saveSession(s) {
 }
 
 function loadPendingDeletes() {
-  try {
-    const data = JSON.parse(localStorage.getItem(DELETES_KEY) || "[]");
-    return Array.isArray(data) ? data.filter((x) => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
+  return readList(DELETES_KEY, (id) => typeof id === "string");
 }
 
 function savePendingDeletes() {
@@ -138,23 +138,36 @@ function sessionFromResponse(data) {
   };
 }
 
-async function signIn(email, password) {
-  const res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+// Every request to the sign-in service looks the same
+function authRequest(path, body) {
+  return fetch(SUPABASE_URL + "/auth/v1/" + path, {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify(body),
   });
-  if (!res.ok) {
-    const error = new Error("sign in failed");
-    error.status = res.status;
-    try {
-      const body = await res.json();
-      error.code = body.error_code || body.code || ""; // like "invalid_credentials" or "email_not_confirmed"
-    } catch {
-      error.code = "";
-    }
-    throw error;
+}
+
+function requestError(message, status) {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+}
+
+// Like requestError, plus the server's short code, like "invalid_credentials" or "weak_password"
+async function authError(message, res) {
+  const error = requestError(message, res.status);
+  try {
+    const body = await res.json();
+    error.code = body.error_code || body.code || "";
+  } catch {
+    error.code = "";
   }
+  return error;
+}
+
+async function signIn(email, password) {
+  const res = await authRequest("token?grant_type=password", { email, password });
+  if (!res.ok) throw await authError("sign in failed", res);
   saveSession(sessionFromResponse(await res.json()));
 }
 
@@ -162,47 +175,28 @@ async function signIn(email, password) {
 // If the project asks for email confirmation, there is no session yet: the person must click
 // the link in their email first. Returns true when signed in right away.
 async function signUp(email, password) {
-  const res = await fetch(SUPABASE_URL + "/auth/v1/signup", {
-    method: "POST",
-    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
+  const res = await authRequest("signup", { email, password });
+  if (!res.ok) throw await authError("sign up failed", res);
+  const data = await res.json();
+  if (!data.access_token) return false; // waiting for the email confirmation
+  saveSession(sessionFromResponse(data));
+  return true;
+}
+
+async function renewSession() {
+  const res = await authRequest("token?grant_type=refresh_token", { refresh_token: session.refresh_token });
   if (!res.ok) {
-    const error = new Error("sign up failed");
-    error.status = res.status;
-    try {
-      const body = await res.json();
-      error.code = body.error_code || body.code || ""; // like "weak_password" or "user_already_exists"
-    } catch {
-      error.code = "";
-    }
+    const error = requestError("refresh failed", res.status);
+    error.authExpired = res.status >= 400 && res.status < 500; // the sign-in is no longer valid
     throw error;
   }
-  const data = await res.json();
-  if (data.access_token) {
-    saveSession(sessionFromResponse(data));
-    return true;
-  }
-  return false; // waiting for the email confirmation
+  saveSession(sessionFromResponse(await res.json()));
 }
 
 let refreshing = null; // one refresh at a time, even if two requests need it
 function freshSession() {
   if (!refreshing) {
-    refreshing = (async () => {
-      const res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
-        method: "POST",
-        headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ refresh_token: session.refresh_token }),
-      });
-      if (!res.ok) {
-        const error = new Error("refresh failed");
-        error.status = res.status;
-        error.authExpired = res.status >= 400 && res.status < 500; // the sign-in is no longer valid
-        throw error;
-      }
-      saveSession(sessionFromResponse(await res.json()));
-    })().finally(() => {
+    refreshing = renewSession().finally(() => {
       refreshing = null;
     });
   }
@@ -229,11 +223,7 @@ async function api(path, options = {}, retried = false) {
     await freshSession(); // our pass expired: get a new one and try once more
     return api(path, options, true);
   }
-  if (!res.ok) {
-    const error = new Error("request failed");
-    error.status = res.status;
-    throw error;
-  }
+  if (!res.ok) throw requestError("request failed", res.status);
   const text = await res.text();
   return text ? JSON.parse(text) : null;
 }
@@ -261,6 +251,48 @@ function setSyncStatus(text) {
 let syncing = false;
 let syncAgain = false;
 
+async function sendPendingDeletes() {
+  for (const id of [...pendingDeletes]) {
+    await api("/rest/v1/entries?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { Prefer: "return=minimal" } });
+    pendingDeletes = pendingDeletes.filter((x) => x !== id);
+    savePendingDeletes();
+  }
+}
+
+const isWaiting = (entry) => entry.synced !== true; // not online yet
+
+async function sendEntries(waiting) {
+  await api("/rest/v1/entries?on_conflict=user_id,id", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: waiting.map(toServerRow),
+  });
+  const sentIds = new Set(waiting.map((e) => e.id));
+  entries = entries.map((e) => (sentIds.has(e.id) ? { ...e, synced: true } : e));
+  saveEntries();
+}
+
+async function downloadEntries() {
+  const rows = await fetchServerEntries();
+  const fromServer = rows
+    .map((r) => ({ ...r, synced: true }))
+    .filter(isValidEntry)
+    .filter((e) => !pendingDeletes.includes(e.id)); // deleted a moment ago: do not bring it back
+  const addedMeanwhile = entries.filter(isWaiting); // added while we were syncing
+  entries = [...fromServer, ...addedMeanwhile];
+  saveEntries();
+}
+
+function handleSyncError(error) {
+  if (error.authExpired) {
+    signOutLocal("Please sign in again.");
+  } else if (error instanceof TypeError) {
+    setSyncStatus("No internet. Your entries are kept on this device and will go online later.");
+  } else {
+    setSyncStatus("Could not save online (error " + (error.status || "?") + "). Your entries are safe on this device.");
+  }
+}
+
 async function syncNow() {
   if (!session) return;
   if (syncing) {
@@ -270,42 +302,15 @@ async function syncNow() {
   syncing = true;
   setSyncStatus("Saving online…");
   try {
-    for (const id of [...pendingDeletes]) {
-      await api("/rest/v1/entries?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { Prefer: "return=minimal" } });
-      pendingDeletes = pendingDeletes.filter((x) => x !== id);
-      savePendingDeletes();
-    }
-
-    const waiting = entries.filter((e) => e.synced !== true);
-    if (waiting.length > 0) {
-      await api("/rest/v1/entries?on_conflict=user_id,id", {
-        method: "POST",
-        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: waiting.map(toServerRow),
-      });
-      const sentIds = new Set(waiting.map((e) => e.id));
-      entries = entries.map((e) => (sentIds.has(e.id) ? { ...e, synced: true } : e));
-      saveEntries();
-    }
-
-    const rows = await fetchServerEntries();
-    const fromServer = rows
-      .map((r) => ({ ...r, synced: true }))
-      .filter(isValidEntry)
-      .filter((e) => !pendingDeletes.includes(e.id)); // deleted a moment ago: do not bring it back
-    const notOnlineYet = entries.filter((e) => e.synced !== true); // added while we were syncing
-    entries = [...fromServer, ...notOnlineYet];
-    saveEntries();
+    // Only "await" when there is something to send: every await pauses, and a new entry could slip in
+    if (pendingDeletes.length > 0) await sendPendingDeletes();
+    const waiting = entries.filter(isWaiting);
+    if (waiting.length > 0) await sendEntries(waiting);
+    await downloadEntries();
     render();
     setSyncStatus("Saved online ✓");
   } catch (error) {
-    if (error.authExpired) {
-      signOutLocal("Please sign in again.");
-    } else if (error instanceof TypeError) {
-      setSyncStatus("No internet. Your entries are kept on this device and will go online later.");
-    } else {
-      setSyncStatus("Could not save online (error " + (error.status || "?") + "). Your entries are safe on this device.");
-    }
+    handleSyncError(error);
   } finally {
     syncing = false;
     if (syncAgain && session) {
@@ -346,108 +351,110 @@ function currentType() {
   return form.elements.type.value; // "expense" or "income"
 }
 
+// Make a new element with a class and text
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
 function fillCategories() {
   const list = currentType() === "income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
   categorySelect.replaceChildren();
   for (const [value, label] of Object.entries(list)) {
-    const option = document.createElement("option");
+    const option = make("option", "", label);
     option.value = value;
-    option.textContent = label;
     categorySelect.append(option);
   }
 }
 
 /* ===== 7. Drawing the screen (always drawn FROM the entries array) ===== */
-function render() {
-  // Balance: everything ever entered
+function renderBalance() {
   const balance = balanceOf(entries);
-  $("balance").textContent = formatPeso(balance);
-  $("balance-note").textContent =
-    entries.length === 0 ? "Add your first entry below." : balance < 0 ? "You spent more than you received." : "";
+  $("balance").textContent = formatPeso(balance); // everything ever entered
+  let note = "";
+  if (entries.length === 0) note = "Add your first entry below.";
+  else if (balance < 0) note = "You spent more than you received.";
+  $("balance-note").textContent = note;
+}
 
-  // Month
-  const monthEntries = entriesOfMonth(entries, viewMonth);
-  const income = sum(monthEntries, "income");
-  const expense = sum(monthEntries, "expense");
+function renderMonthTotals(income, expense) {
   $("month-name").textContent = monthLabel(viewMonth);
   $("month-title").textContent = viewMonth === monthOf(todayString()) ? "This month" : "Month totals";
   $("month-income").textContent = formatPeso(income);
   $("month-expense").textContent = formatPeso(expense);
   $("month-net").textContent = formatPeso(income - expense);
+}
 
+function render() {
+  renderBalance();
+  const monthEntries = entriesOfMonth(entries, viewMonth);
+  const expense = sum(monthEntries, "expense");
+  renderMonthTotals(sum(monthEntries, "income"), expense);
   renderChart(monthEntries, expense);
   renderEntries(monthEntries);
 }
 
-function renderChart(monthEntries, totalExpense) {
-  const chart = $("chart");
-  chart.replaceChildren();
-
-  const byCategory = {};
+// How much was spent in each category, biggest first
+function expensesByCategory(monthEntries) {
+  const totals = {};
   for (const e of monthEntries) {
-    if (e.type === "expense") byCategory[e.category] = (byCategory[e.category] || 0) + e.cents;
+    if (e.type === "expense") totals[e.category] = (totals[e.category] || 0) + e.cents;
   }
-  const rows = Object.entries(byCategory).sort((a, b) => b[1] - a[1]); // biggest first
+  return Object.entries(totals).sort((a, b) => b[1] - a[1]);
+}
 
+function chartRow(category, cents, totalExpense) {
+  const percent = Math.round((cents / totalExpense) * 100);
+
+  const head = make("div", "chart-head");
+  head.append(
+    make("span", "chart-name", EXPENSE_CATEGORIES[category] || "Other"),
+    make("span", "chart-value", formatPeso(cents) + " (" + (percent < 1 ? "less than 1" : percent) + "%)")
+  );
+
+  const bar = make("span", "chart-bar");
+  bar.style.width = Math.max(percent, 1) + "%"; // set from JavaScript, allowed by our security rules
+  const track = make("div", "chart-track");
+  track.append(bar);
+
+  const item = make("li");
+  item.append(head, track);
+  return item;
+}
+
+function renderChart(monthEntries, totalExpense) {
+  const rows = expensesByCategory(monthEntries);
   $("chart-empty").hidden = rows.length > 0;
-  for (const [category, cents] of rows) {
-    const percent = Math.round((cents / totalExpense) * 100);
+  $("chart").replaceChildren(...rows.map(([category, cents]) => chartRow(category, cents, totalExpense)));
+}
 
-    const item = document.createElement("li");
-    const head = document.createElement("div");
-    head.className = "chart-head";
-    const name = document.createElement("span");
-    name.className = "chart-name";
-    name.textContent = EXPENSE_CATEGORIES[category] || "Other";
-    const value = document.createElement("span");
-    value.className = "chart-value";
-    value.textContent = formatPeso(cents) + " (" + (percent < 1 ? "less than 1" : percent) + "%)";
-    head.append(name, value);
+function deleteButton(entry, title, details) {
+  const button = make("button", "delete", "Delete");
+  button.type = "button";
+  button.dataset.id = entry.id;
+  button.setAttribute("aria-label", "Delete " + title + ", " + formatPeso(entry.cents) + ", " + details);
+  return button;
+}
 
-    const track = document.createElement("div");
-    track.className = "chart-track";
-    const bar = document.createElement("span");
-    bar.className = "chart-bar";
-    bar.style.width = Math.max(percent, 1) + "%"; // set from JavaScript, allowed by our security rules
-    track.append(bar);
+function entryRow(e) {
+  const isIncome = e.type === "income";
+  const title = (isIncome ? "Received: " : "Spent: ") + categoryLabel(e);
+  const details = dayLabel(e.date) + (e.note ? " · " + e.note : "") + (isWaiting(e) ? " · not online yet" : "");
 
-    item.append(head, track);
-    chart.append(item);
-  }
+  const main = make("div", "entry-main");
+  main.append(make("div", "entry-title", title), make("div", "entry-sub", details));
+  const amount = make("div", "entry-amount", (isIncome ? "+ " : "− ") + formatPeso(e.cents)); // sign AND words: not color alone
+
+  const item = make("li");
+  item.append(main, amount, deleteButton(e, title, details));
+  return item;
 }
 
 function renderEntries(monthEntries) {
-  const list = $("entries");
-  list.replaceChildren();
   $("entries-empty").hidden = monthEntries.length > 0;
-
-  for (const e of monthEntries) {
-    const item = document.createElement("li");
-
-    const main = document.createElement("div");
-    main.className = "entry-main";
-    const title = document.createElement("div");
-    title.className = "entry-title";
-    title.textContent = (e.type === "income" ? "Received: " : "Spent: ") + categoryLabel(e);
-    const sub = document.createElement("div");
-    sub.className = "entry-sub";
-    sub.textContent = dayLabel(e.date) + (e.note ? " · " + e.note : "") + (e.synced === true ? "" : " · not online yet");
-    main.append(title, sub);
-
-    const amount = document.createElement("div");
-    amount.className = "entry-amount";
-    amount.textContent = (e.type === "income" ? "+ " : "− ") + formatPeso(e.cents); // sign AND words: not color alone
-
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "delete";
-    del.dataset.id = e.id;
-    del.textContent = "Delete";
-    del.setAttribute("aria-label", "Delete " + title.textContent + ", " + formatPeso(e.cents) + ", " + sub.textContent);
-
-    item.append(main, amount, del);
-    list.append(item);
-  }
+  $("entries").replaceChildren(...monthEntries.map(entryRow));
 }
 
 /* ===== 8. Export to CSV (opens in Excel and Google Sheets) ===== */
@@ -469,7 +476,18 @@ function exportCsv() {
 }
 
 /* ===== 9. Listening to the user ===== */
-form.addEventListener("submit", (event) => {
+function showFieldError(input, errorBox, message) {
+  errorBox.textContent = message;
+  input.setAttribute("aria-invalid", "true");
+  input.focus();
+}
+
+function clearFieldError(input, errorBox) {
+  errorBox.textContent = "";
+  input.removeAttribute("aria-invalid");
+}
+
+function addFromForm(event) {
   event.preventDefault(); // do not reload the page
   savedNote.textContent = "";
 
@@ -479,16 +497,12 @@ form.addEventListener("submit", (event) => {
   dateError.textContent = "";
 
   if (cents === null) {
-    amountError.textContent = "Please type the amount in pesos, like 250 or 1,250.50.";
-    amountInput.setAttribute("aria-invalid", "true");
-    amountInput.focus();
+    showFieldError(amountInput, amountError, "Please type the amount in pesos, like 250 or 1,250.50.");
     return;
   }
   amountInput.removeAttribute("aria-invalid");
   if (!isRealDate(date)) {
-    dateError.textContent = "Please choose a date.";
-    dateInput.setAttribute("aria-invalid", "true");
-    dateInput.focus();
+    showFieldError(dateInput, dateError, "Please choose a date.");
     return;
   }
   dateInput.removeAttribute("aria-invalid");
@@ -509,27 +523,14 @@ form.addEventListener("submit", (event) => {
   amountInput.value = "";
   noteInput.value = "";
   amountInput.focus(); // ready for the next one
-});
+}
 
-form.addEventListener("change", (event) => {
-  if (event.target.name === "type") fillCategories(); // Spent and Received have different categories
-});
-
-amountInput.addEventListener("input", () => {
-  amountError.textContent = "";
-  amountInput.removeAttribute("aria-invalid");
-});
-
-$("prev-month").addEventListener("click", () => {
-  viewMonth = shiftMonth(viewMonth, -1);
+function showMonth(step) {
+  viewMonth = shiftMonth(viewMonth, step);
   render();
-});
-$("next-month").addEventListener("click", () => {
-  viewMonth = shiftMonth(viewMonth, 1);
-  render();
-});
+}
 
-$("entries").addEventListener("click", (event) => {
+function deleteEntry(event) {
   const button = event.target.closest(".delete");
   if (!button) return;
   // Deleting cannot be undone, so ask first
@@ -542,29 +543,69 @@ $("entries").addEventListener("click", (event) => {
   syncNow();
   $("list-title").setAttribute("tabindex", "-1");
   $("list-title").focus(); // the deleted button is gone, so move focus somewhere safe
+}
+
+form.addEventListener("submit", addFromForm);
+
+form.addEventListener("change", (event) => {
+  if (event.target.name === "type") fillCategories(); // Spent and Received have different categories
 });
 
+amountInput.addEventListener("input", () => clearFieldError(amountInput, amountError));
+$("prev-month").addEventListener("click", () => showMonth(-1));
+$("next-month").addEventListener("click", () => showMonth(1));
+$("entries").addEventListener("click", deleteEntry);
 $("export").addEventListener("click", exportCsv);
 
-$("login-form").addEventListener("submit", async (event) => {
+/* The sign-in form. One table of friendly messages is easier to read than a chain of "? :". */
+const AUTH_MESSAGES = {
+  email_not_confirmed: "This email is not confirmed yet. Open the link we sent to your email, then sign in.",
+  invalid_credentials: "Wrong email or password.",
+  user_already_exists: "This email already has an account. Please sign in instead.",
+  weak_password: "That password is too weak. Use at least 8 characters, not a common word.",
+};
+
+let creating = false; // false = "Sign in", true = "Create account"
+const loginButtonLabel = () => (creating ? "Create account" : "Sign in");
+
+function authMessage(error) {
+  if (error instanceof TypeError) return "No internet. Please try again.";
+  if (Object.hasOwn(AUTH_MESSAGES, error.code)) return AUTH_MESSAGES[error.code];
+  if (error.status === 429) return "Too many tries. Please wait a few minutes.";
+  const action = creating ? "create the account" : "sign in";
+  return "Could not " + action + " (error " + error.status + (error.code ? ": " + error.code : "") + ").";
+}
+
+// What is wrong with what was typed? Empty text = nothing.
+function loginProblem(email, password) {
+  if (!email || !password) return "Please type your email and your password.";
+  if (creating && password.length < 8) return "Please use a password with at least 8 characters.";
+  return "";
+}
+
+// Returns false when the new account still has to be confirmed by email
+async function authenticate(email, password) {
+  if (creating) return signUp(email, password);
+  await signIn(email, password);
+  return true;
+}
+
+async function submitLogin(event) {
   event.preventDefault();
   const email = $("login-email").value.trim();
   const password = $("login-password").value;
   $("login-error").textContent = "";
-  if (!email || !password) {
-    $("login-error").textContent = "Please type your email and your password.";
-    return;
-  }
-  $("login-info").textContent = "";
-  if (creating && password.length < 8) {
-    $("login-error").textContent = "Please use a password with at least 8 characters.";
+  if (email && password) $("login-info").textContent = "";
+  const problem = loginProblem(email, password);
+  if (problem) {
+    $("login-error").textContent = problem;
     return;
   }
   const button = $("login-button");
   button.disabled = true;
   button.textContent = creating ? "Creating…" : "Signing in…";
   try {
-    const signedIn = creating ? await signUp(email, password) : (await signIn(email, password), true);
+    const signedIn = await authenticate(email, password);
     $("login-password").value = ""; // do not leave the password sitting in the box
     if (!signedIn) {
       setMode(false);
@@ -576,47 +617,36 @@ $("login-form").addEventListener("submit", async (event) => {
     amountInput.focus();
     syncNow(); // this also sends any entries saved on this device before you signed in
   } catch (error) {
-    $("login-error").textContent =
-      error instanceof TypeError
-        ? "No internet. Please try again."
-        : error.code === "email_not_confirmed"
-          ? "This email is not confirmed yet. Open the link we sent to your email, then sign in."
-          : error.code === "invalid_credentials"
-            ? "Wrong email or password."
-            : error.code === "user_already_exists"
-              ? "This email already has an account. Please sign in instead."
-              : error.code === "weak_password"
-                ? "That password is too weak. Use at least 8 characters, not a common word."
-                : error.status === 429
-                  ? "Too many tries. Please wait a few minutes."
-                  : "Could not " + (creating ? "create the account" : "sign in") + " (error " + error.status + (error.code ? ": " + error.code : "") + ").";
+    $("login-error").textContent = authMessage(error);
   } finally {
     button.disabled = false;
-    button.textContent = creating ? "Create account" : "Sign in";
+    button.textContent = loginButtonLabel();
   }
-});
+}
 
 // Switch the same form between "Sign in" and "Create account"
-let creating = false;
 function setMode(createMode) {
   creating = createMode;
-  $("login-title").textContent = creating ? "Create account" : "Sign in";
+  $("login-title").textContent = loginButtonLabel();
   $("login-help").textContent = creating
     ? "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
     : "Sign in to see your entries on this device. Use the same email and password on your phone and your computer.";
-  $("login-button").textContent = creating ? "Create account" : "Sign in";
+  $("login-button").textContent = loginButtonLabel();
   $("mode-toggle").textContent = creating ? "I already have an account" : "New here? Create an account";
   $("login-password").autocomplete = creating ? "new-password" : "current-password";
   $("login-error").textContent = "";
 }
-$("mode-toggle").addEventListener("click", () => setMode(!creating));
 
-$("sign-out").addEventListener("click", async () => {
+async function signOut() {
   if (navigator.onLine) await syncNow(); // try to send everything first
-  const waiting = entries.some((e) => e.synced !== true) || pendingDeletes.length > 0;
-  if (waiting && !window.confirm("Some entries are not online yet. If you sign out now, they will be lost. Sign out anyway?")) return;
+  const notSent = entries.some(isWaiting) || pendingDeletes.length > 0;
+  if (notSent && !window.confirm("Some entries are not online yet. If you sign out now, they will be lost. Sign out anyway?")) return;
   signOutLocal("");
-});
+}
+
+$("login-form").addEventListener("submit", submitLogin);
+$("mode-toggle").addEventListener("click", () => setMode(!creating));
+$("sign-out").addEventListener("click", signOut);
 
 dateInput.value = todayString();
 fillCategories();
