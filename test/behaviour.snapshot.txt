@@ -1,0 +1,4583 @@
+
+######## signed out
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->""
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: []
+
+######## empty fields
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"  "
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+      "Please type your email and your password."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: []
+
+######## sign in fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "Wrong email or password."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign in fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "This email is not confirmed yet. Open the link we sent to your email, then sign in."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign in fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "Too many tries. Please wait a few minutes."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign in fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "Could not sign in (error 500)."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign in fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "Could not sign in (error 400: something_else)."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign in fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "No internet. Please try again."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## create mode
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Create account"
+    p class="muted" id="login-help"
+     "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="new-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Create account"
+     button class="button" id="mode-toggle" type="button"
+      "I already have an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: []
+
+######## short password
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Create account"
+    p class="muted" id="login-help"
+     "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="new-password" id="login-password" type="password" ->"short"
+     p class="error" id="login-error" role="alert"
+      "Please use a password with at least 8 characters."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Create account"
+     button class="button" id="mode-toggle" type="button"
+      "I already have an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: []
+
+######## sign up fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Create account"
+    p class="muted" id="login-help"
+     "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="new-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "That password is too weak. Use at least 8 characters, not a common word."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Create account"
+     button class="button" id="mode-toggle" type="button"
+      "I already have an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/signup",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign up fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Create account"
+    p class="muted" id="login-help"
+     "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="new-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "This email already has an account. Please sign in instead."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Create account"
+     button class="button" id="mode-toggle" type="button"
+      "I already have an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/signup",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## sign up fails
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Create account"
+    p class="muted" id="login-help"
+     "Choose an email and a password (at least 8 characters). Your entries will be private to this account."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="new-password" id="login-password" type="password" ->"not-a-real-password"
+     p class="error" id="login-error" role="alert"
+      "Could not create the account (error 500)."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Create account"
+     button class="button" id="mode-toggle" type="button"
+      "I already have an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/signup",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## check your email
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->"test@example.test"
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+     p class="muted" id="login-info" role="status"
+      "Account created. We sent a link to your email: open it, then sign in here."
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: []
+-- happened: [["POST","/auth/v1/signup",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"]]
+
+######## account created and signed in
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱0.00"
+     p class="muted" id="balance-note"
+      "Add your first entry below."
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-12-23"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003600,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["POST","/auth/v1/token?grant_type=password",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"email\":\"test@example.test\",\"password\":\"not-a-real-password\"}"],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null]]
+
+######## opens signed in
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->""
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-12-23"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: [["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null]]
+
+######## bad amount
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" aria-invalid="true" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"abc" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+        "Please type the amount in pesos, like 250 or 1,250.50."
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-12-23"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: []
+
+######## typing clears the error
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"5" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-12-23"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: []
+
+######## bad date
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"5"
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" aria-invalid="true" id="date" type="date" ->"" (FOCUS)
+       p class="error" id="date-error" role="alert"
+        "Please choose a date."
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: []
+
+######## added in another month
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzmrz0g9zmku\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":125050,\"date\":\"2026-11-15\",\"note\":\"bus\"}]"],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null]]
+
+######## next month
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: []
+
+######## empty month
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "October 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: []
+
+######## income categories
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=false
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=true
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"salary"
+        option
+         "Salary"
+        option
+         "Padala received"
+        option
+         "Business"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: []
+
+######## kept it
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: ["confirm \"Delete this entry? This cannot be undone.\" -> false"]
+
+######## deleted
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->""
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1" (FOCUS)
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: ["confirm \"Delete this entry? This cannot be undone.\" -> true",["DELETE","/rest/v1/entries?id=eq.d",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json","Prefer":"return=minimal"},null],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null]]
+
+######## exported
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->""
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱1,250.50."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱20,000.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱5,251.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱14,749.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Rent"
+        span class="chart-value"
+         "₱5,000.00 (95%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"95%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱250.00 (5%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"5%"}
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Load"
+        span class="chart-value"
+         "₱1.00 (less than 1%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"1%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1" (FOCUS)
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Load"
+        div class="entry-sub"
+         "Fri, Dec 4"
+       div class="entry-amount"
+        "− ₱1.00"
+       button aria-label="Delete Spent: Load, ₱1.00, Fri, Dec 4" class="delete" data-id="d" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Rent"
+        div class="entry-sub"
+         "Thu, Dec 3"
+       div class="entry-amount"
+        "− ₱5,000.00"
+       button aria-label="Delete Spent: Rent, ₱5,000.00, Thu, Dec 3" class="delete" data-id="c" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Wed, Dec 2 · palengke"
+       div class="entry-amount"
+        "− ₱250.00"
+       button aria-label="Delete Spent: Food, ₱250.00, Wed, Dec 2 · palengke" class="delete" data-id="b" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Received: Salary"
+        div class="entry-sub"
+         "Tue, Dec 1"
+       div class="entry-amount"
+        "+ ₱20,000.00"
+       button aria-label="Delete Received: Salary, ₱20,000.00, Tue, Dec 1" class="delete" data-id="a" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: ["file text/csv;charset=utf-8 \"﻿\\\"Date\\\",\\\"Type\\\",\\\"Category\\\",\\\"Amount (PHP)\\\",\\\"Note\\\"\\r\\n\\\"2026-12-01\\\",\\\"Income\\\",\\\"Salary\\\",\\\"20000.00\\\",\\\"\\\"\\r\\n\\\"2026-12-02\\\",\\\"Expense\\\",\\\"Food\\\",\\\"250.00\\\",\\\"palengke\\\"\\r\\n\\\"2026-12-03\\\",\\\"Expense\\\",\\\"Rent\\\",\\\"5000.00\\\",\\\"\\\"\\r\\n\\\"2026-12-04\\\",\\\"Expense\\\",\\\"Load\\\",\\\"1.00\\\",\\\"\\\"\\r\\n\"","download family-budget-2026-12-23.csv","file link released"]
+
+######## offline
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "No internet. Your entries are kept on this device and will go online later."
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,739.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱10.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱10.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "-₱10.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱10.00 (100%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"100%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Sun, Nov 15 · not online yet"
+       div class="entry-amount"
+        "− ₱10.00"
+       button aria-label="Delete Spent: Food, ₱10.00, Sun, Nov 15 · not online yet" class="delete" data-id="mxzms0k0q4cvm" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true},{\"id\":\"mxzms0k0q4cvm\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1000,\"date\":\"2026-11-15\",\"note\":\"\",\"synced\":false}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0q4cvm\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1000,\"date\":\"2026-11-15\",\"note\":\"\"}]"]]
+
+######## server error
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Could not save online (error 500). Your entries are safe on this device."
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,728.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱11.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱21.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "-₱21.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱21.00 (100%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"100%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Sun, Nov 15 · not online yet"
+       div class="entry-amount"
+        "− ₱10.00"
+       button aria-label="Delete Spent: Food, ₱10.00, Sun, Nov 15 · not online yet" class="delete" data-id="mxzms0k0q4cvm" type="button"
+        "Delete"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Sun, Nov 15 · not online yet"
+       div class="entry-amount"
+        "− ₱11.00"
+       button aria-label="Delete Spent: Food, ₱11.00, Sun, Nov 15 · not online yet" class="delete" data-id="mxzms0k0p4ht8" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true},{\"id\":\"mxzms0k0q4cvm\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1000,\"date\":\"2026-11-15\",\"note\":\"\",\"synced\":false},{\"id\":\"mxzms0k0p4ht8\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1100,\"date\":\"2026-11-15\",\"note\":\"\",\"synced\":false}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0q4cvm\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1000,\"date\":\"2026-11-15\",\"note\":\"\"},{\"id\":\"mxzms0k0p4ht8\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1100,\"date\":\"2026-11-15\",\"note\":\"\"}]"]]
+
+######## back online
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱11.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0q4cvm\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1000,\"date\":\"2026-11-15\",\"note\":\"\"},{\"id\":\"mxzms0k0p4ht8\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1100,\"date\":\"2026-11-15\",\"note\":\"\"}]"],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null]]
+
+######## expired pass is renewed
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱12.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003602,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0xvtcl\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1200,\"date\":\"2026-11-15\",\"note\":\"\"}]"],["POST","/auth/v1/token?grant_type=refresh_token",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"refresh_token\":\"test-refresh\"}"],["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0xvtcl\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1200,\"date\":\"2026-11-15\",\"note\":\"\"}]"],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null]]
+
+######## came back to the app
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱12.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003602,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null]]
+
+######## two quick saves
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,749.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱14.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003602,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0evfhx\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1300,\"date\":\"2026-11-15\",\"note\":\"\"}]"],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null],["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0pxf77\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1400,\"date\":\"2026-11-15\",\"note\":\"\"}]"],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null]]
+
+######## one waiting
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "No internet. Your entries are kept on this device and will go online later."
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,734.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱15.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱15.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "-₱15.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱15.00 (100%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"100%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Sun, Nov 15 · not online yet"
+       div class="entry-amount"
+        "− ₱15.00"
+       button aria-label="Delete Spent: Food, ₱15.00, Sun, Nov 15 · not online yet" class="delete" data-id="mxzms0k0dk0ab" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true},{\"id\":\"mxzms0k0dk0ab\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1500,\"date\":\"2026-11-15\",\"note\":\"\",\"synced\":false}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003602,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0dk0ab\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1500,\"date\":\"2026-11-15\",\"note\":\"\"}]"]]
+
+######## stayed signed in
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "No internet. Your entries are kept on this device and will go online later."
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱14,734.00"
+     p class="muted" id="balance-note"
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->"" (FOCUS)
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-11-15"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+       "Saved: ₱15.00."
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "Month totals"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "November 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱15.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "-₱15.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+      li
+       div class="chart-head"
+        span class="chart-name"
+         "Food"
+        span class="chart-value"
+         "₱15.00 (100%)"
+       div class="chart-track"
+        span class="chart-bar" style={"width":"100%"}
+     p class="muted" hidden id="chart-empty"
+    section aria-labelledby="list-title"
+     h2 id="list-title" tabindex="-1"
+      "All entries this month"
+     ul class="entries" id="entries"
+      li
+       div class="entry-main"
+        div class="entry-title"
+         "Spent: Food"
+        div class="entry-sub"
+         "Sun, Nov 15 · not online yet"
+       div class="entry-amount"
+        "− ₱15.00"
+       button aria-label="Delete Spent: Food, ₱15.00, Sun, Nov 15 · not online yet" class="delete" data-id="mxzms0k0dk0ab" type="button"
+        "Delete"
+     p class="muted" hidden id="entries-empty"
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+      "Downloaded: family-budget-2026-12-23.csv (look in your Downloads folder)."
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[{\"id\":\"a\",\"type\":\"income\",\"category\":\"salary\",\"cents\":2000000,\"date\":\"2026-12-01\",\"note\":\"\",\"synced\":true},{\"id\":\"b\",\"type\":\"expense\",\"category\":\"food\",\"cents\":25000,\"date\":\"2026-12-02\",\"note\":\"palengke\",\"synced\":true},{\"id\":\"c\",\"type\":\"expense\",\"category\":\"rent\",\"cents\":500000,\"date\":\"2026-12-03\",\"note\":\"\",\"synced\":true},{\"id\":\"d\",\"type\":\"expense\",\"category\":\"load\",\"cents\":100,\"date\":\"2026-12-04\",\"note\":\"\",\"synced\":true},{\"id\":\"mxzms0k0dk0ab\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1500,\"date\":\"2026-11-15\",\"note\":\"\",\"synced\":false}]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003602,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["POST","/rest/v1/entries?on_conflict=user_id,id",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},"[{\"id\":\"mxzms0k0dk0ab\",\"user_id\":\"u1\",\"type\":\"expense\",\"category\":\"food\",\"cents\":1500,\"date\":\"2026-11-15\",\"note\":\"\"}]"],"confirm \"Some entries are not online yet. If you sign out now, they will be lost. Sign out anyway?\" -> false"]
+
+######## signed out anyway
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->""
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: [["family-budget.entries.v1","[]"],["family-budget.pending-deletes.v1","[]"]]
+-- happened: ["confirm \"Some entries are not online yet. If you sign out now, they will be lost. Sign out anyway?\" -> true"]
+
+######## nothing to export
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->""
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: [["family-budget.entries.v1","[]"],["family-budget.pending-deletes.v1","[]"]]
+-- happened: []
+
+######## old pass, pending delete
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "₱0.00"
+     p class="muted" id="balance-note"
+      "Add your first entry below."
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->""
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-12-23"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.entries.v1","[]"],["family-budget.pending-deletes.v1","[]"],["family-budget.session.v1","{\"access_token\":\"test-pass\",\"refresh_token\":\"test-refresh\",\"expires_at\":1798003600,\"user_id\":\"u1\",\"email\":\"test@example.test\"}"]]
+-- happened: [["POST","/auth/v1/token?grant_type=refresh_token",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"refresh_token\":\"test-refresh\"}"],["DELETE","/rest/v1/entries?id=eq.z",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json","Prefer":"return=minimal"},null],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null]]
+
+######## sign-in no longer valid
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->""
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+      "Please sign in again."
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: [["family-budget.entries.v1","[]"],["family-budget.pending-deletes.v1","[]"]]
+-- happened: [["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer test-pass","Content-Type":"application/json"},null],["POST","/auth/v1/token?grant_type=refresh_token",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Content-Type":"application/json"},"{\"refresh_token\":\"test-refresh\"}"]]
+
+######## storage is full
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#amount" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" hidden id="login-section"
+   div id="app-content"
+    p class="account-bar muted"
+     " Signed in as "
+     strong id="signed-in-as"
+      "test@example.test"
+     button class="button" id="sign-out" type="button"
+      "Sign out"
+    p class="muted" id="sync-status" role="status"
+     "Saved online ✓"
+    section aria-labelledby="balance-title" class="balance"
+     h2 id="balance-title"
+      "Money left"
+     p class="balance-amount" id="balance"
+      "-₱1,001.00"
+     p class="muted" id="balance-note"
+      "You spent more than you received."
+    section aria-labelledby="add-title"
+     h2 id="add-title"
+      "Add money in or out"
+     form id="entry-form" novalidate
+      fieldset class="type-switch"
+       legend
+        "What is it?"
+       label
+        input checked name="type" type="radio" value="expense" ->"expense" checked=true
+        span
+         "Spent (expense)"
+       label
+        input name="type" type="radio" value="income" ->"income" checked=false
+        span
+         "Received (income)"
+      div class="field"
+       label for="amount"
+        "Amount in pesos (₱)"
+       input aria-describedby="amount-error" autocomplete="off" id="amount" inputmode="decimal" placeholder="For example: 250" type="text" ->""
+       p class="error" id="amount-error" role="alert"
+      div class="field"
+       label for="category"
+        "Category"
+       select id="category" ->"food"
+        option
+         "Food"
+        option
+         "Load"
+        option
+         "Transport"
+        option
+         "Electricity"
+        option
+         "School"
+        option
+         "Rent"
+        option
+         "Padala"
+        option
+         "Other"
+      div class="field"
+       label for="date"
+        "Date"
+       input aria-describedby="date-error" id="date" type="date" ->"2026-12-23"
+       p class="error" id="date-error" role="alert"
+      div class="field"
+       label for="note"
+        "Note "
+        span class="muted"
+         "(optional)"
+       input autocomplete="off" id="note" maxlength="80" placeholder="For example: palengke" type="text" ->""
+      button class="button button-primary" type="submit"
+       "Save"
+      p class="saved" id="saved" role="status"
+    section aria-labelledby="month-title"
+     h2 id="month-title" tabindex="-1"
+      "This month"
+     div class="month-nav"
+      button aria-label="Previous month" class="button" id="prev-month" type="button"
+       "‹ Back"
+      p aria-live="polite" class="month-name" id="month-name"
+       "December 2026"
+      button aria-label="Next month" class="button" id="next-month" type="button"
+       "Next ›"
+     dl class="totals"
+      div
+       dt
+        "Received"
+       dd id="month-income"
+        "₱0.00"
+      div
+       dt
+        "Spent"
+       dd id="month-expense"
+        "₱0.00"
+      div
+       dt
+        "Left this month"
+       dd id="month-net"
+        "₱0.00"
+    section aria-labelledby="chart-title"
+     h2 id="chart-title"
+      "Where the money went"
+     ul class="chart" id="chart"
+     p class="muted" id="chart-empty"
+      "Nothing spent this month yet."
+    section aria-labelledby="list-title"
+     h2 id="list-title"
+      "All entries this month"
+     ul class="entries" id="entries"
+     p class="muted" id="entries-empty"
+      "No entries this month yet."
+    section aria-labelledby="export-title"
+     h2 id="export-title"
+      "Save a copy"
+     p class="muted"
+      "Downloads a file you can open in Excel or Google Sheets. It is also your backup."
+     button class="button button-primary" id="export" type="button"
+      "Download CSV file"
+     p class="saved" id="export-note" role="status"
+    p class="error" id="storage-note" role="alert"
+     "Could not save. Your entries will be lost when you close this page."
+    p class="muted hint"
+     "Your entries are saved online, so they are the same on every device where you sign in. They are also kept on this device, so the app still opens without internet."
+-- saved: [["family-budget.session.v1","{\"access_token\":\"old-pass\",\"refresh_token\":\"test-refresh\",\"user_id\":\"u1\",\"email\":\"test@example.test\",\"expires_at\":1798003600}"]]
+-- happened: [["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=1000",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=0",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null],["GET","/rest/v1/entries?select=id,type,category,cents,date,note&order=date.asc,id.asc&limit=1000&offset=1000",{"apikey":"sb_publishable_KbP_5UYkCtx0A1w5xPycWw_TL8xK4HF","Authorization":"Bearer old-pass","Content-Type":"application/json"},null]]
+
+######## broken session
+html lang="en"
+ head
+  meta charset="UTF-8"
+  meta content="width=device-width, initial-scale=1" name="viewport"
+  title
+   "Family Budget"
+  meta content="A simple peso budget tracker for the family. Sign in to see the same entries on your phone and computer." name="description"
+  meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://dsshnscvudmkeixvbidl.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"
+  link href="manifest.webmanifest" rel="manifest"
+  meta content="#0f766e" name="theme-color"
+  link href="icons/favicon.svg" rel="icon" type="image/svg+xml"
+  link href="icons/apple-touch-icon.png" rel="apple-touch-icon"
+  link href="style.css?v=3" rel="stylesheet"
+ body (FOCUS)
+  a class="skip-link" href="#login-email" id="skip-link"
+   "Skip to the form"
+  main class="app"
+   h1
+    "Family Budget"
+   section aria-labelledby="login-title" id="login-section"
+    h2 id="login-title"
+     "Sign in"
+    p class="muted" id="login-help"
+     "Sign in to see your entries on this device. Use the same email and password on your phone and your computer."
+    form id="login-form" novalidate
+     div class="field"
+      label for="login-email"
+       "Email"
+      input autocomplete="username" id="login-email" inputmode="email" type="email" ->""
+     div class="field"
+      label for="login-password"
+       "Password"
+      input autocomplete="current-password" id="login-password" type="password" ->""
+     p class="error" id="login-error" role="alert"
+     p class="muted" id="login-info" role="status"
+     button class="button button-primary" id="login-button" type="submit"
+      "Sign in"
+     button class="button" id="mode-toggle" type="button"
+      "New here? Create an account"
+   div hidden id="app-content"
+-- saved: [["family-budget.session.v1","{\"access_token\":1}"]]
+-- happened: []
